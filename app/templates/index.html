@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Persian Speech-to-Text</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="header">
+            <span class="tag">ARTIFICIAL INTELLIGENCE</span>
+
+            <h1>تبدیل گفتار فارسی به متن</h1>
+
+            <p>
+                فایل صوتی خود را بارگذاری کنید، متن آن را با Whisper استخراج کنید
+                و در مرحله بعد با Gemini بهبود دهید.
+            </p>
+        </header>
+
+
+        <section class="card">
+
+            <h2>۱. بارگذاری فایل صوتی</h2>
+
+            <label for="audioFile" class="upload-box">
+                <span class="upload-icon">♫</span>
+
+                <strong>انتخاب فایل صوتی</strong>
+
+                <span id="fileName">
+                    فرمت‌های مجاز: WAV, MP3, M4A, OGG, FLAC
+                </span>
+
+                <input
+                    type="file"
+                    id="audioFile"
+                    accept=".wav,.mp3,.m4a,.ogg,.flac,.webm"
+                    hidden
+                >
+            </label>
+
+            <audio id="audioPlayer" controls hidden></audio>
+
+            <button id="transcribeBtn" class="primary-btn">
+                تبدیل صوت به متن با Whisper
+            </button>
+
+            <div id="whisperStatus" class="status"></div>
+
+            <div id="whisperResult" class="result-box" hidden>
+
+                <div class="result-header">
+                    <h3>خروجی Whisper</h3>
+
+                    <button
+                        class="copy-btn"
+                        onclick="copyText('whisperText')"
+                    >
+                        کپی متن
+                    </button>
+                </div>
+
+                <textarea
+                    id="whisperText"
+                    placeholder="متن استخراج‌شده توسط Whisper..."
+                ></textarea>
+
+            </div>
+
+        </section>
+
+
+        <section class="card">
+
+            <h2>۲. بهبود متن با Gemini</h2>
+
+            <p class="section-description">
+                متن استخراج‌شده توسط Whisper را با Gemini اصلاح کنید.
+            </p>
+
+            <div class="api-key-box">
+
+                <label for="apiKey">Gemini API Key</label>
+
+                <div class="api-key-input-wrapper">
+
+                    <input
+                        type="password"
+                        id="apiKey"
+                        placeholder="API Key خود را وارد کنید"
+                        autocomplete="off"
+                        spellcheck="false"
+                    >
+
+                    <button
+                        type="button"
+                        id="toggleApiKey"
+                        class="toggle-key-btn"
+                    >
+                        نمایش
+                    </button>
+
+                </div>
+
+                <p class="api-key-hint">
+                    کلید API فقط برای ارسال درخواست به Gemini استفاده می‌شود
+                    و در برنامه ذخیره نمی‌شود.
+                </p>
+
+            </div>
+
+            <button
+                id="correctBtn"
+                class="secondary-btn"
+                disabled
+            >
+                بهبود متن با Gemini
+            </button>
+
+            <div id="geminiStatus" class="status"></div>
+
+            <div id="geminiResult" class="result-box" hidden>
+
+                <div class="result-header">
+                    <h3>خروجی Gemini</h3>
+
+                    <button
+                        class="copy-btn"
+                        onclick="copyText('geminiText')"
+                    >
+                        کپی متن
+                    </button>
+                </div>
+
+                <textarea
+                    id="geminiText"
+                    placeholder="متن اصلاح‌شده توسط Gemini..."
+                ></textarea>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            Powered by Whisper & Google Gemini
+        </footer>
+
+    </main>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>

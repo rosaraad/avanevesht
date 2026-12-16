@@ -1,0 +1,280 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Tahoma, sans-serif;
+    background: #f3f4f8;
+    color: #25283a;
+    direction: rtl;
+}
+
+.container {
+    width: 90%;
+    max-width: 760px;
+    margin: 50px auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.tag {
+    display: inline-block;
+    background: #e8eaff;
+    color: #6269c9;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.header h1 {
+    font-size: 25px;
+    margin: 18px 0 10px;
+}
+
+.header p,
+.section-description {
+    color: #777b8d;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.card h2 {
+    font-size: 16px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.upload-box {
+    border: 2px dashed #c9ccef;
+    background: #fafaff;
+    border-radius: 12px;
+    padding: 30px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.upload-box:hover {
+    border-color: #777ce0;
+    background: #f5f5ff;
+}
+
+.upload-icon {
+    font-size: 32px;
+    color: #777ce0;
+}
+
+.upload-box strong {
+    font-size: 14px;
+}
+
+.upload-box span:last-child {
+    font-size: 11px;
+    color: #888b9c;
+}
+
+audio {
+    width: 100%;
+    margin-top: 15px;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 13px 18px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.primary-btn,
+.secondary-btn {
+    width: 100%;
+    margin-top: 18px;
+    color: white;
+}
+
+.primary-btn {
+    background: #6b70cf;
+}
+
+.primary-btn:hover:not(:disabled) {
+    background: #565bb8;
+}
+
+.secondary-btn {
+    background: #299c91;
+}
+
+.secondary-btn:hover:not(:disabled) {
+    background: #218477;
+}
+
+/* Gemini API Key */
+
+.api-key-box {
+    margin-top: 20px;
+}
+
+.api-key-box label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 10px;
+    color: #55596b;
+}
+
+.api-key-input-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid #e1e2eb;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+    transition: 0.2s;
+}
+
+.api-key-input-wrapper:focus-within {
+    border-color: #299c91;
+    box-shadow: 0 0 0 3px rgba(41, 156, 145, 0.08);
+}
+
+.api-key-input-wrapper input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: none;
+    outline: none;
+    font-family: Tahoma, sans-serif;
+    font-size: 12px;
+    direction: ltr;
+    text-align: left;
+    background: transparent;
+    color: #33364a;
+}
+
+.api-key-input-wrapper input::placeholder {
+    color: #a0a2b0;
+    text-align: right;
+}
+
+.toggle-key-btn {
+    background: #f1f2f8;
+    color: #6269c9;
+    padding: 10px 13px;
+    margin: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.toggle-key-btn:hover {
+    background: #e8eaff;
+}
+
+.api-key-hint {
+    font-size: 10px;
+    color: #999bab;
+    line-height: 1.8;
+    margin: 9px 0 0;
+}
+
+/* Status and Results */
+
+.status {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #777b8d;
+    line-height: 1.8;
+}
+
+.result-box {
+    margin-top: 22px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #f8f8fc;
+    border: 1px solid #e8e8f0;
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.result-header h3 {
+    font-size: 13px;
+    margin: 0;
+}
+
+.copy-btn {
+    padding: 7px 12px;
+    background: #e8eaff;
+    color: #6269c9;
+    font-size: 11px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 140px;
+    resize: vertical;
+    border: 1px solid #e1e2eb;
+    border-radius: 8px;
+    padding: 13px;
+    font-family: Tahoma, sans-serif;
+    font-size: 13px;
+    line-height: 2;
+    direction: rtl;
+    color: #33364a;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: #777ce0;
+}
+
+footer {
+    text-align: center;
+    color: #999bab;
+    font-size: 11px;
+    padding: 15px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 93%;
+        margin: 25px auto;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .header h1 {
+        font-size: 21px;
+    }
+}

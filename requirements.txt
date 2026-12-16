@@ -4,4 +4,3 @@ python-multipart
 jinja2
 openai-whisper
 google-genai
-python-dotenv
