@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 
@@ -6,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Persian Speech-to-Text</title>
+    <title>تبدیل گفتار فارسی به متن</title>
 
     <link rel="stylesheet" href="/static/style.css">
 </head>
@@ -16,7 +15,6 @@
     <main class="container">
 
         <header class="header">
-            <span class="tag">ARTIFICIAL INTELLIGENCE</span>
 
             <h1>تبدیل گفتار فارسی به متن</h1>
 
@@ -40,12 +38,7 @@
                     فرمت‌های مجاز: WAV, MP3, M4A, OGG, FLAC
                 </span>
 
-                <input
-                    type="file"
-                    id="audioFile"
-                    accept=".wav,.mp3,.m4a,.ogg,.flac,.webm"
-                    hidden
-                >
+                <input type="file" id="audioFile" accept=".wav,.mp3,.m4a,.ogg,.flac,.webm" hidden>
             </label>
 
             <audio id="audioPlayer" controls hidden></audio>
@@ -61,18 +54,12 @@
                 <div class="result-header">
                     <h3>خروجی Whisper</h3>
 
-                    <button
-                        class="copy-btn"
-                        onclick="copyText('whisperText')"
-                    >
+                    <button class="copy-btn" onclick="copyText('whisperText')">
                         کپی متن
                     </button>
                 </div>
 
-                <textarea
-                    id="whisperText"
-                    placeholder="متن استخراج‌شده توسط Whisper..."
-                ></textarea>
+                <textarea id="whisperText" placeholder="متن استخراج‌شده توسط Whisper..."></textarea>
 
             </div>
 
@@ -93,19 +80,10 @@
 
                 <div class="api-key-input-wrapper">
 
-                    <input
-                        type="password"
-                        id="apiKey"
-                        placeholder="API Key خود را وارد کنید"
-                        autocomplete="off"
-                        spellcheck="false"
-                    >
+                    <input type="password" id="apiKey" placeholder="API Key خود را وارد کنید" autocomplete="off"
+                        spellcheck="false">
 
-                    <button
-                        type="button"
-                        id="toggleApiKey"
-                        class="toggle-key-btn"
-                    >
+                    <button type="button" id="toggleApiKey" class="toggle-key-btn">
                         نمایش
                     </button>
 
@@ -118,11 +96,7 @@
 
             </div>
 
-            <button
-                id="correctBtn"
-                class="secondary-btn"
-                disabled
-            >
+            <button id="correctBtn" class="secondary-btn" disabled>
                 بهبود متن با Gemini
             </button>
 
@@ -133,31 +107,35 @@
                 <div class="result-header">
                     <h3>خروجی Gemini</h3>
 
-                    <button
-                        class="copy-btn"
-                        onclick="copyText('geminiText')"
-                    >
+                    <button class="copy-btn" onclick="copyText('geminiText')">
                         کپی متن
                     </button>
                 </div>
 
-                <textarea
-                    id="geminiText"
-                    placeholder="متن اصلاح‌شده توسط Gemini..."
-                ></textarea>
+                <textarea id="geminiText" placeholder="متن اصلاح‌شده توسط Gemini..."></textarea>
 
             </div>
 
         </section>
 
+        <footer class="footer">
+            <div class="footer-copy">
+                <span>تمامی حقوق برای </span>
+                <a href="https://github.com/rosaraad" target="_blank" rel="noopener noreferrer">رزا راد</a>
+                <span> محفوظ است. © ۲۰۲۶</span>
+            </div>
 
-        <footer>
-            Powered by Whisper & Google Gemini
+            <div class="footer-links">
+                <a href="https://github.com/rosaraad" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/rosa-raad/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
         </footer>
+
 
     </main>
 
     <script src="/static/script.js"></script>
 
 </body>
+
 </html>
