@@ -2,7 +2,7 @@ import whisper
 from pathlib import Path
 
 
-MODEL_NAME = "medium"
+MODEL_NAME = "small"
 
 model = None
 

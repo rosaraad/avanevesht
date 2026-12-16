@@ -18,27 +18,44 @@ const geminiResult = document.getElementById("geminiResult");
 const apiKeyInput = document.getElementById("apiKey");
 const toggleApiKeyBtn = document.getElementById("toggleApiKey");
 
-
 let selectedFile = null;
+
+
+// Response Handler
+
+async function getResponseData(response) {
+    const responseText = await response.text();
+
+    if (!responseText.trim()) {
+        throw new Error(
+            `سرور پاسخ خالی برگرداند. Status: ${response.status}`
+        );
+    }
+
+    try {
+        return JSON.parse(responseText);
+    } catch {
+        throw new Error(
+            `پاسخ سرور JSON معتبر نیست. Status: ${response.status}`
+        );
+    }
+}
 
 
 // Show / Hide API Key
 
 toggleApiKeyBtn.addEventListener("click", () => {
-
     const isPassword = apiKeyInput.type === "password";
 
     apiKeyInput.type = isPassword ? "text" : "password";
 
     toggleApiKeyBtn.textContent = isPassword ? "مخفی کردن" : "نمایش";
-
 });
 
 
 // Audio File Selection
 
 audioFile.addEventListener("change", () => {
-
     selectedFile = audioFile.files[0];
 
     if (!selectedFile) return;
@@ -60,14 +77,12 @@ audioFile.addEventListener("change", () => {
     geminiStatus.textContent = "";
 
     apiKeyInput.value = "";
-
 });
 
 
 // Whisper Transcription
 
 transcribeBtn.addEventListener("click", async () => {
-
     if (!selectedFile) {
         whisperStatus.textContent = "لطفاً ابتدا یک فایل صوتی انتخاب کنید.";
         return;
@@ -80,20 +95,24 @@ transcribeBtn.addEventListener("click", async () => {
     correctBtn.disabled = true;
 
     whisperStatus.textContent = "در حال تبدیل صوت به متن با Whisper...";
+
     whisperResult.hidden = true;
     geminiResult.hidden = true;
 
     try {
-
         const response = await fetch("/api/transcribe", {
             method: "POST",
             body: formData
         });
 
-        const data = await response.json();
+        const data = await getResponseData(response);
 
         if (!response.ok) {
             throw new Error(data.detail || "Transcription failed.");
+        }
+
+        if (typeof data.whisper_text !== "string") {
+            throw new Error("متن معتبری از Whisper دریافت نشد.");
         }
 
         whisperText.value = data.whisper_text;
@@ -105,22 +124,17 @@ transcribeBtn.addEventListener("click", async () => {
         whisperStatus.textContent = "تبدیل صوت با موفقیت انجام شد.";
 
     } catch (error) {
-
         whisperStatus.textContent = "خطا: " + error.message;
 
     } finally {
-
         transcribeBtn.disabled = false;
-
     }
-
 });
 
 
 // Gemini Text Correction
 
 correctBtn.addEventListener("click", async () => {
-
     const text = whisperText.value.trim();
     const apiKey = apiKeyInput.value.trim();
 
@@ -138,10 +152,10 @@ correctBtn.addEventListener("click", async () => {
     correctBtn.disabled = true;
 
     geminiStatus.textContent = "Gemini در حال اصلاح متن است...";
+
     geminiResult.hidden = true;
 
     try {
-
         const response = await fetch("/api/correct", {
             method: "POST",
             headers: {
@@ -153,10 +167,14 @@ correctBtn.addEventListener("click", async () => {
             })
         });
 
-        const data = await response.json();
+        const data = await getResponseData(response);
 
         if (!response.ok) {
             throw new Error(data.detail || "Text correction failed.");
+        }
+
+        if (typeof data.gemini_text !== "string") {
+            throw new Error("متن معتبری از Gemini دریافت نشد.");
         }
 
         geminiText.value = data.gemini_text;
@@ -166,32 +184,23 @@ correctBtn.addEventListener("click", async () => {
         geminiStatus.textContent = "متن با موفقیت توسط Gemini اصلاح شد.";
 
     } catch (error) {
-
         geminiStatus.textContent = "خطا: " + error.message;
 
     } finally {
-
         correctBtn.disabled = false;
-
     }
-
 });
 
 
 // Copy Text
 
 async function copyText(elementId) {
-
     const text = document.getElementById(elementId).value;
 
     try {
-
         await navigator.clipboard.writeText(text);
 
     } catch (error) {
-
         console.error("Copy failed:", error);
-
     }
-
 }
