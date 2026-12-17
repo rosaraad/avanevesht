@@ -22,6 +22,14 @@ BASE_DIR = Path(__file__).resolve().parent
 MODEL_NAME = "medium"
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 
+if torch.cuda.is_available():
+    DEVICE = "cuda"
+elif torch.backends.mps.is_available():
+    DEVICE = "mps"
+else:
+    DEVICE = "cpu"
+
+
 SYSTEM_PROMPT = """
 شما متخصص اصلاح خطاهای تبدیل گفتار فارسی به متن هستید.
 
@@ -56,7 +64,8 @@ def set_alignment_heads_dense(self, dump):
 
 
 whisper.model.Whisper.set_alignment_heads = set_alignment_heads_dense
-whisper_model = whisper.load_model(MODEL_NAME, device="cuda")
+
+whisper_model = whisper.load_model(MODEL_NAME, device=DEVICE)
 
 
 app = Server(title="Persian Speech-to-Text")
@@ -80,7 +89,6 @@ def transcribe(audio_file: FileData, file_name: str) -> str:
         raise ValueError("فایل صوتی دریافت نشد.")
 
     audio_path = Path(audio_file["path"])
-
     suffix = Path(file_name).suffix.lower()
 
     allowed_extensions = {
