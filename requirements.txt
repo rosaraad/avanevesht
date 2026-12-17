@@ -1,11 +1,5 @@
-
---extra-index-url https://download.pytorch.org/whl/cpu
-
-fastapi
-uvicorn
-python-multipart
-jinja2
-google-genai
+gradio>=6.0.0,<7.0.0
+spaces
+torch>=2.8.0
 openai-whisper
-torch==2.5.1+cpu
-numpy<2
+google-genai

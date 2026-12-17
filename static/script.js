@@ -1,3 +1,4 @@
+import { Client, handle_file } from "https://cdn.jsdelivr.net/npm/@gradio/client@1.7.1/dist/index.min.js";
 
 const audioFile = document.getElementById("audioFile");
 const fileName = document.getElementById("fileName");
@@ -19,41 +20,33 @@ const apiKeyInput = document.getElementById("apiKey");
 const toggleApiKeyBtn = document.getElementById("toggleApiKey");
 
 let selectedFile = null;
+let gradioClientPromise = null;
 
-
-// Response Handler
-
-async function getResponseData(response) {
-    const responseText = await response.text();
-
-    if (!responseText.trim()) {
-        throw new Error(
-            `سرور پاسخ خالی برگرداند. Status: ${response.status}`
-        );
+function getGradioClient() {
+    if (!gradioClientPromise) {
+        gradioClientPromise = Client.connect("Rosaarad/persian-speech-to-text");
     }
-
-    try {
-        return JSON.parse(responseText);
-    } catch {
-        throw new Error(
-            `پاسخ سرور JSON معتبر نیست. Status: ${response.status}`
-        );
-    }
+    return gradioClientPromise;
 }
 
+function extractResult(result) {
+    if (typeof result?.data?.[0] === "string") {
+        return result.data[0];
+    }
 
-// Show / Hide API Key
+    if (typeof result?.data === "string") {
+        return result.data;
+    }
+
+    throw new Error("پاسخ معتبر از سرور دریافت نشد.");
+}
 
 toggleApiKeyBtn.addEventListener("click", () => {
     const isPassword = apiKeyInput.type === "password";
 
     apiKeyInput.type = isPassword ? "text" : "password";
-
     toggleApiKeyBtn.textContent = isPassword ? "مخفی کردن" : "نمایش";
 });
-
-
-// Audio File Selection
 
 audioFile.addEventListener("change", () => {
     selectedFile = audioFile.files[0];
@@ -61,6 +54,10 @@ audioFile.addEventListener("change", () => {
     if (!selectedFile) return;
 
     fileName.textContent = selectedFile.name;
+
+    if (audioPlayer.src) {
+        URL.revokeObjectURL(audioPlayer.src);
+    }
 
     audioPlayer.src = URL.createObjectURL(selectedFile);
     audioPlayer.hidden = false;
@@ -79,60 +76,41 @@ audioFile.addEventListener("change", () => {
     apiKeyInput.value = "";
 });
 
-
-// Whisper Transcription
-
 transcribeBtn.addEventListener("click", async () => {
     if (!selectedFile) {
         whisperStatus.textContent = "لطفاً ابتدا یک فایل صوتی انتخاب کنید.";
         return;
     }
 
-    const formData = new FormData();
-    formData.append("file", selectedFile);
-
     transcribeBtn.disabled = true;
     correctBtn.disabled = true;
 
     whisperStatus.textContent = "در حال تبدیل صوت به متن با Whisper...";
-
     whisperResult.hidden = true;
     geminiResult.hidden = true;
 
     try {
-        const response = await fetch("/api/transcribe", {
-            method: "POST",
-            body: formData
+        const client = await getGradioClient();
+
+        const result = await client.predict("/transcribe", {
+            audio_file: handle_file(selectedFile),
+            file_name: selectedFile.name
         });
 
-        const data = await getResponseData(response);
+        const text = extractResult(result);
 
-        if (!response.ok) {
-            throw new Error(data.detail || "Transcription failed.");
-        }
-
-        if (typeof data.whisper_text !== "string") {
-            throw new Error("متن معتبری از Whisper دریافت نشد.");
-        }
-
-        whisperText.value = data.whisper_text;
-
+        whisperText.value = text;
         whisperResult.hidden = false;
 
-        correctBtn.disabled = !data.whisper_text.trim();
+        correctBtn.disabled = !text.trim();
 
         whisperStatus.textContent = "تبدیل صوت با موفقیت انجام شد.";
-
     } catch (error) {
-        whisperStatus.textContent = "خطا: " + error.message;
-
+        whisperStatus.textContent = "خطا: " + (error?.message || error);
     } finally {
         transcribeBtn.disabled = false;
     }
 });
-
-
-// Gemini Text Correction
 
 correctBtn.addEventListener("click", async () => {
     const text = whisperText.value.trim();
@@ -152,55 +130,33 @@ correctBtn.addEventListener("click", async () => {
     correctBtn.disabled = true;
 
     geminiStatus.textContent = "Gemini در حال اصلاح متن است...";
-
     geminiResult.hidden = true;
 
     try {
-        const response = await fetch("/api/correct", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                whisper_text: text,
-                api_key: apiKey
-            })
+        const client = await getGradioClient();
+
+        const result = await client.predict("/correct", {
+            whisper_text: text,
+            api_key: apiKey
         });
 
-        const data = await getResponseData(response);
-
-        if (!response.ok) {
-            throw new Error(data.detail || "Text correction failed.");
-        }
-
-        if (typeof data.gemini_text !== "string") {
-            throw new Error("متن معتبری از Gemini دریافت نشد.");
-        }
-
-        geminiText.value = data.gemini_text;
-
+        geminiText.value = extractResult(result);
         geminiResult.hidden = false;
 
         geminiStatus.textContent = "متن با موفقیت توسط Gemini اصلاح شد.";
-
     } catch (error) {
-        geminiStatus.textContent = "خطا: " + error.message;
-
+        geminiStatus.textContent = "خطا: " + (error?.message || error);
     } finally {
         correctBtn.disabled = false;
     }
 });
 
-
-// Copy Text
-
-async function copyText(elementId) {
+window.copyText = async function(elementId) {
     const text = document.getElementById(elementId).value;
 
     try {
         await navigator.clipboard.writeText(text);
-
     } catch (error) {
         console.error("Copy failed:", error);
     }
-}
+};

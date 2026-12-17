@@ -1,3 +1,14 @@
+---
+title: Persian Speech to Text
+emoji: 🎙️
+colorFrom: blue
+colorTo: green
+sdk: gradio
+app_file: app.py
+python_version: "3.10"
+startup_duration_timeout: 1h
+---
+
 # 🎙️ Persian Speech-to-Text
 
 An AI-powered Persian speech recognition application exploring the impact of **LLM-based post-processing** on transcription quality.
@@ -11,41 +22,49 @@ In the second approach, Gemini receives only the Whisper-generated text, not the
 
 ## 🌐 Live Demo
 
-[Persian Speech To Text](https://persian-speech-to-text.onrender.com/)
+[Try Persian Speech-to-Text](https://rosaarad-persian-speech-to-text.hf.space/)
 
 ## ✨ Key Features
 
-- Persian audio transcription using Whisper.
-- Contextual transcript correction using Gemini.
+- Persian audio transcription using OpenAI Whisper Medium.
+- Contextual transcript correction using Google Gemini.
+- Interactive web interface built with Gradio.
 - Evaluation using WER, CER, and chrF.
 
 ## 🛠️ Built With
 
 - Python
+- Gradio
+- Hugging Face Spaces
 - PyTorch
 - OpenAI Whisper
 - Google Gemini API
-- Pydantic
-- JSON
 - HTML, CSS, JavaScript
-- Pytest
 
 ## 📁 Project Structure
 
 ```text
-persian-stt/
-├── app/
-│   ├── main.py
-│   ├── services/
-│   │   ├── whisper_service.py
-│   │   └── gemini_service.py
-│   ├── static/
-│   └── templates/
+persian-speech-to-text/
+├── app.py
+├── index.html
+├── static/
+│   ├── script.js
+│   └── style.css
 ├── data/
 │   └── persian_speech/
+│       ├── audio/
+│       └── metadata.csv
 ├── notebooks/
 │   └── persian_stt.ipynb
 ├── results/
+│   ├── evaluation_report.xlsx
+│   ├── overall_evaluation.csv
+│   ├── per_sample_evaluation.csv
+│   ├── whisper_gemini_output.txt
+│   ├── whisper_gemini_results.csv
+│   ├── whisper_output.txt
+│   └── whisper_results.csv
+├── packages.txt
 ├── requirements.txt
 └── README.md
 ```
@@ -72,7 +91,6 @@ Both approaches were evaluated on **20 Persian audio samples** against manually 
 - Gemini correction did not consistently improve transcription accuracy.
 
 These results suggest that LLM-based post-processing does not necessarily improve ASR performance across all metrics.
-
 
 ## 🚀 Getting Started
 
@@ -105,16 +123,24 @@ pip install -r requirements.txt
 **4. Run the application**
 
 ```bash
-uvicorn app.main:app --reload
+python app.py
 ```
 
-Open the application at:
+The Gradio interface will be available at the local URL displayed in the terminal.
 
-```text
-http://127.0.0.1:8000
-```
+A Google Gemini API key is required to use the optional text correction feature.
 
-A Google Gemini API key is required to perform extraction.
+## ☁️ Deployment
+
+The application is hosted on Hugging Face Spaces using Gradio and ZeroGPU.
+
+- **Hardware:** ZeroGPU
+- **Environment Variable:** `GRADIO_SSR_MODE=false`
+- **Model:** OpenAI Whisper Medium
+
+The first startup may take several minutes because the Whisper Medium checkpoint needs to be downloaded.
+
+ZeroGPU availability is subject to Hugging Face's daily usage quota and queue.
 
 ## 👩‍💻 Author
 
