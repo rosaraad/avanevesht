@@ -45,25 +45,27 @@ body {
 /* Header */
 
 .header {
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    direction: rtl;
     margin-bottom: 42px;
+    padding: 10px 0;
 }
 
-.tag {
-    display: inline-block;
-    background: var(--purple-soft);
-    color: var(--purple);
-    border: 1px solid rgba(125, 156, 255, 0.23);
-    padding: 7px 17px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: 500;
+.header-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    flex-shrink: 0;
 }
 
-.header h1 {
-    font-size: 38px;
+.header-brand h1 {
+    font-size: 36px;
     font-weight: 800;
-    margin: 18px 0 9px;
+    margin: 0;
     letter-spacing: -1px;
     background: linear-gradient(135deg, #a9bcff, #7d9cff 55%, #42c8e8);
     -webkit-background-clip: text;
@@ -71,11 +73,27 @@ body {
     background-clip: text;
 }
 
-.header p {
+.header-brand span {
     color: var(--muted);
-    font-size: 15px;
-    font-weight: 400;
-    line-height: 2.1;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.header-divider {
+    width: 1px;
+    height: 65px;
+    background: linear-gradient(to bottom,
+            transparent,
+            rgba(125, 156, 255, 0.65),
+            transparent);
+    flex-shrink: 0;
+}
+
+.header-slogan {
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 2;
     margin: 0;
 }
 
@@ -482,22 +500,37 @@ textarea:focus {
 @media (max-width: 600px) {
 
     .header {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
         margin-bottom: 28px;
+        text-align: center;
     }
 
-    .header h1 {
+    .header-brand {
+        align-items: center;
+        text-align: center;
+    }
+
+    .header-brand h1 {
         font-size: 29px;
-        margin: 14px 0 8px;
     }
 
-    .header p {
-        font-size: 13px;
-        line-height: 2.1;
-    }
-
-    .tag {
+    .header-brand span {
         font-size: 11px;
-        padding: 6px 13px;
+    }
+
+    .header-divider {
+        width: 55px;
+        height: 1px;
+    }
+
+    .header-slogan {
+        width: 100%;
+        font-size: 14px;
+        line-height: 2;
+        text-align: center;
     }
 
     .container {
