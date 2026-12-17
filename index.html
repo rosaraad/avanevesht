@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 
@@ -14,16 +13,17 @@
     <main class="container">
 
         <header class="header">
-            <h1>تبدیل گفتار فارسی به متن</h1>
-            <p>
-                فایل صوتی خود را بارگذاری کنید یا مستقیماً با میکروفون ضبط کنید،
-                متن آن را با Whisper استخراج کنید و در مرحله بعد با Gemini بهبود دهید.
-            </p>
+            <span class="tag">ابزار هوشمند پردازش گفتار فارسی</span>
+            <h1>آوانوشت</h1>
+            <p>صدات رو به نوشتار تبدیل کن؛ نوشتارت رو بهبود بده.</p>
         </header>
 
         <section class="card">
 
-            <h2>۱. انتخاب یا ضبط فایل صوتی</h2>
+            <h2>۱. استخراج متن</h2>
+            <p class="section-description">
+                متن را از فایل صوتی استخراج کنید.
+            </p>
 
             <label for="audioFile" class="upload-box">
                 <span class="upload-icon">♫</span>
@@ -74,10 +74,10 @@
 
         <section class="card">
 
-            <h2>۲. بهبود متن با Gemini</h2>
+            <h2>۲. بهبود متن</h2>
 
             <p class="section-description">
-                متن استخراج‌شده توسط Whisper را با Gemini اصلاح کنید.
+                متن استخراج‌ شده را بهبود دهید.
             </p>
 
             <div class="api-key-box">
@@ -85,8 +85,8 @@
                 <label for="apiKey">Gemini API Key</label>
 
                 <div class="api-key-input-wrapper">
-                    <input type="password" id="apiKey" placeholder="API Key خود را وارد کنید"
-                        autocomplete="off" spellcheck="false">
+                    <input type="password" id="apiKey" placeholder="API Key خود را وارد کنید" autocomplete="off"
+                        spellcheck="false">
 
                     <button type="button" id="toggleApiKey" class="toggle-key-btn">
                         نمایش
@@ -137,4 +137,5 @@
     <script type="module" src="/static/script.js"></script>
 
 </body>
+
 </html>
