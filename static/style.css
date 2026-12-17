@@ -501,37 +501,37 @@ textarea:focus {
     /* Header */
 
     .header {
-        flex-direction: column;
+        flex-direction: row;
         align-items: center;
         justify-content: center;
-        gap: 12px;
+        gap: 14px;
         margin-bottom: 28px;
-        text-align: center;
+        padding: 8px 0;
     }
 
     .header-brand {
-        align-items: center;
-        text-align: center;
+        align-items: flex-start;
+        text-align: right;
     }
 
     .header-brand h1 {
-        font-size: 29px;
+        font-size: 25px;
     }
 
     .header-brand span {
-        font-size: 11px;
+        font-size: 10px;
     }
 
     .header-divider {
-        width: 45px;
-        height: 1px;
+        width: 1px;
+        height: 45px;
     }
 
     .header-slogan {
-        width: 100%;
-        font-size: 14px;
-        line-height: 2;
-        text-align: center;
+        width: auto;
+        font-size: 13px;
+        line-height: 1.9;
+        text-align: right;
     }
 
     /* Container */
