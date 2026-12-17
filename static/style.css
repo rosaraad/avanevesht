@@ -519,3 +519,91 @@ textarea:focus {
         font-size: 12px;
     }
 }
+
+
+/* Microphone Recording */
+
+.record-section {
+    margin-top: 24px;
+    padding: 20px;
+    background: rgba(66, 214, 195, 0.045);
+    border: 1px solid rgba(66, 214, 195, 0.17);
+    border-radius: 14px;
+    text-align: center;
+}
+
+.record-label {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 16px;
+}
+
+.record-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.record-btn,
+.stop-record-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 145px;
+    padding: 12px 18px;
+}
+
+.record-btn {
+    background: rgba(255, 104, 124, 0.12);
+    border: 1px solid rgba(255, 104, 124, 0.3);
+    color: #ff9aa9;
+}
+
+.record-btn:hover:not(:disabled) {
+    background: rgba(255, 104, 124, 0.2);
+}
+
+.record-dot {
+    width: 10px;
+    height: 10px;
+    background: #ff7188;
+    border-radius: 50%;
+}
+
+.stop-record-btn {
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.stop-record-btn:hover:not(:disabled) {
+    background: #354760;
+}
+
+.record-status {
+    min-height: 24px;
+    margin-top: 12px;
+    color: var(--teal);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+    .record-section {
+        padding: 16px 12px;
+    }
+
+    .record-label {
+        font-size: 12px;
+    }
+
+    .record-controls {
+        flex-direction: column;
+    }
+
+    .record-btn,
+    .stop-record-btn {
+        width: 100%;
+    }
+}

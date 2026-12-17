@@ -1,3 +1,4 @@
+
 import { Client, handle_file } from "https://cdn.jsdelivr.net/npm/@gradio/client@1.7.1/dist/index.min.js";
 
 const audioFile = document.getElementById("audioFile");
@@ -6,6 +7,10 @@ const audioPlayer = document.getElementById("audioPlayer");
 
 const transcribeBtn = document.getElementById("transcribeBtn");
 const correctBtn = document.getElementById("correctBtn");
+
+const startRecordBtn = document.getElementById("startRecordBtn");
+const stopRecordBtn = document.getElementById("stopRecordBtn");
+const recordStatus = document.getElementById("recordStatus");
 
 const whisperText = document.getElementById("whisperText");
 const geminiText = document.getElementById("geminiText");
@@ -21,6 +26,10 @@ const toggleApiKeyBtn = document.getElementById("toggleApiKey");
 
 let selectedFile = null;
 let gradioClientPromise = null;
+let mediaRecorder = null;
+let audioChunks = [];
+let audioStream = null;
+let audioUrl = null;
 
 function getGradioClient() {
     if (!gradioClientPromise) {
@@ -41,27 +50,7 @@ function extractResult(result) {
     throw new Error("پاسخ معتبر از سرور دریافت نشد.");
 }
 
-toggleApiKeyBtn.addEventListener("click", () => {
-    const isPassword = apiKeyInput.type === "password";
-
-    apiKeyInput.type = isPassword ? "text" : "password";
-    toggleApiKeyBtn.textContent = isPassword ? "مخفی کردن" : "نمایش";
-});
-
-audioFile.addEventListener("change", () => {
-    selectedFile = audioFile.files[0];
-
-    if (!selectedFile) return;
-
-    fileName.textContent = selectedFile.name;
-
-    if (audioPlayer.src) {
-        URL.revokeObjectURL(audioPlayer.src);
-    }
-
-    audioPlayer.src = URL.createObjectURL(selectedFile);
-    audioPlayer.hidden = false;
-
+function resetResults() {
     whisperText.value = "";
     geminiText.value = "";
 
@@ -74,11 +63,130 @@ audioFile.addEventListener("change", () => {
     geminiStatus.textContent = "";
 
     apiKeyInput.value = "";
+}
+
+function setSelectedAudio(file) {
+    if (!file) return;
+
+    selectedFile = file;
+    fileName.textContent = file.name;
+
+    if (audioUrl) {
+        URL.revokeObjectURL(audioUrl);
+    }
+
+    audioUrl = URL.createObjectURL(file);
+    audioPlayer.src = audioUrl;
+    audioPlayer.hidden = false;
+
+    resetResults();
+}
+
+toggleApiKeyBtn.addEventListener("click", () => {
+    const isPassword = apiKeyInput.type === "password";
+
+    apiKeyInput.type = isPassword ? "text" : "password";
+    toggleApiKeyBtn.textContent = isPassword ? "مخفی کردن" : "نمایش";
+});
+
+audioFile.addEventListener("change", () => {
+    const file = audioFile.files[0];
+
+    if (file) {
+        setSelectedAudio(file);
+        recordStatus.textContent = "";
+    }
+});
+
+startRecordBtn.addEventListener("click", async () => {
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+        recordStatus.textContent = "مرورگر شما از قابلیت ضبط صدا پشتیبانی نمی‌کند.";
+        return;
+    }
+
+    try {
+        audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+        const mimeTypes = [
+            "audio/webm;codecs=opus",
+            "audio/webm",
+            "audio/mp4"
+        ];
+
+        const supportedMimeType = mimeTypes.find(type =>
+            MediaRecorder.isTypeSupported(type)
+        );
+
+        mediaRecorder = supportedMimeType
+            ? new MediaRecorder(audioStream, { mimeType: supportedMimeType })
+            : new MediaRecorder(audioStream);
+
+        audioChunks = [];
+
+        mediaRecorder.addEventListener("dataavailable", event => {
+            if (event.data.size > 0) {
+                audioChunks.push(event.data);
+            }
+        });
+
+        mediaRecorder.addEventListener("stop", () => {
+            const mimeType = mediaRecorder.mimeType || "audio/webm";
+            const extension = mimeType.includes("mp4") ? "m4a" : "webm";
+
+            const audioBlob = new Blob(audioChunks, { type: mimeType });
+            const recordedFile = new File(
+                [audioBlob],
+                `recording.${extension}`,
+                { type: mimeType }
+            );
+
+            setSelectedAudio(recordedFile);
+
+            recordStatus.textContent = "ضبط صدا با موفقیت انجام شد.";
+
+            audioStream?.getTracks().forEach(track => track.stop());
+            audioStream = null;
+
+            startRecordBtn.disabled = false;
+            stopRecordBtn.disabled = true;
+        });
+
+        mediaRecorder.addEventListener("error", () => {
+            recordStatus.textContent = "خطا در ضبط صدا رخ داد.";
+
+            audioStream?.getTracks().forEach(track => track.stop());
+            audioStream = null;
+
+            startRecordBtn.disabled = false;
+            stopRecordBtn.disabled = true;
+        });
+
+        mediaRecorder.start();
+
+        startRecordBtn.disabled = true;
+        stopRecordBtn.disabled = false;
+
+        recordStatus.textContent = "در حال ضبط صدا...";
+
+        audioPlayer.hidden = true;
+        selectedFile = null;
+        resetResults();
+
+    } catch (error) {
+        recordStatus.textContent = "دسترسی به میکروفون امکان‌پذیر نیست: " + error.message;
+    }
+});
+
+stopRecordBtn.addEventListener("click", () => {
+    if (mediaRecorder && mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+        recordStatus.textContent = "در حال آماده‌سازی فایل صوتی...";
+    }
 });
 
 transcribeBtn.addEventListener("click", async () => {
     if (!selectedFile) {
-        whisperStatus.textContent = "لطفاً ابتدا یک فایل صوتی انتخاب کنید.";
+        whisperStatus.textContent = "لطفاً ابتدا یک فایل صوتی انتخاب یا ضبط کنید.";
         return;
     }
 
@@ -105,8 +213,10 @@ transcribeBtn.addEventListener("click", async () => {
         correctBtn.disabled = !text.trim();
 
         whisperStatus.textContent = "تبدیل صوت با موفقیت انجام شد.";
+
     } catch (error) {
         whisperStatus.textContent = "خطا: " + (error?.message || error);
+
     } finally {
         transcribeBtn.disabled = false;
     }
@@ -128,7 +238,6 @@ correctBtn.addEventListener("click", async () => {
     }
 
     correctBtn.disabled = true;
-
     geminiStatus.textContent = "Gemini در حال اصلاح متن است...";
     geminiResult.hidden = true;
 
@@ -144,8 +253,10 @@ correctBtn.addEventListener("click", async () => {
         geminiResult.hidden = false;
 
         geminiStatus.textContent = "متن با موفقیت توسط Gemini اصلاح شد.";
+
     } catch (error) {
         geminiStatus.textContent = "خطا: " + (error?.message || error);
+
     } finally {
         correctBtn.disabled = false;
     }
@@ -160,3 +271,11 @@ window.copyText = async function(elementId) {
         console.error("Copy failed:", error);
     }
 };
+
+window.addEventListener("beforeunload", () => {
+    audioStream?.getTracks().forEach(track => track.stop());
+
+    if (audioUrl) {
+        URL.revokeObjectURL(audioUrl);
+    }
+});

@@ -1,12 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>تبدیل گفتار فارسی به متن</title>
-
     <link rel="stylesheet" href="/static/style.css">
 </head>
 
@@ -15,31 +14,42 @@
     <main class="container">
 
         <header class="header">
-
             <h1>تبدیل گفتار فارسی به متن</h1>
-
             <p>
-                فایل صوتی خود را بارگذاری کنید، متن آن را با Whisper استخراج کنید
-                و در مرحله بعد با Gemini بهبود دهید.
+                فایل صوتی خود را بارگذاری کنید یا مستقیماً با میکروفون ضبط کنید،
+                متن آن را با Whisper استخراج کنید و در مرحله بعد با Gemini بهبود دهید.
             </p>
         </header>
 
-
         <section class="card">
 
-            <h2>۱. بارگذاری فایل صوتی</h2>
+            <h2>۱. انتخاب یا ضبط فایل صوتی</h2>
 
             <label for="audioFile" class="upload-box">
                 <span class="upload-icon">♫</span>
-
                 <strong>انتخاب فایل صوتی</strong>
-
                 <span id="fileName">
                     فرمت‌های مجاز: WAV, MP3, M4A, OGG, FLAC
                 </span>
-
                 <input type="file" id="audioFile" accept=".wav,.mp3,.m4a,.ogg,.flac,.webm" hidden>
             </label>
+
+            <div class="record-section">
+                <p class="record-label">یا صدای خود را مستقیماً ضبط کنید</p>
+
+                <div class="record-controls">
+                    <button type="button" id="startRecordBtn" class="record-btn">
+                        <span class="record-dot"></span>
+                        شروع ضبط
+                    </button>
+
+                    <button type="button" id="stopRecordBtn" class="stop-record-btn" disabled>
+                        توقف ضبط
+                    </button>
+                </div>
+
+                <div id="recordStatus" class="record-status"></div>
+            </div>
 
             <audio id="audioPlayer" controls hidden></audio>
 
@@ -50,21 +60,17 @@
             <div id="whisperStatus" class="status"></div>
 
             <div id="whisperResult" class="result-box" hidden>
-
                 <div class="result-header">
                     <h3>خروجی Whisper</h3>
-
                     <button class="copy-btn" onclick="copyText('whisperText')">
                         کپی متن
                     </button>
                 </div>
 
                 <textarea id="whisperText" placeholder="متن استخراج‌شده توسط Whisper..."></textarea>
-
             </div>
 
         </section>
-
 
         <section class="card">
 
@@ -79,14 +85,12 @@
                 <label for="apiKey">Gemini API Key</label>
 
                 <div class="api-key-input-wrapper">
-
-                    <input type="password" id="apiKey" placeholder="API Key خود را وارد کنید" autocomplete="off"
-                        spellcheck="false">
+                    <input type="password" id="apiKey" placeholder="API Key خود را وارد کنید"
+                        autocomplete="off" spellcheck="false">
 
                     <button type="button" id="toggleApiKey" class="toggle-key-btn">
                         نمایش
                     </button>
-
                 </div>
 
                 <p class="api-key-hint">
@@ -103,17 +107,14 @@
             <div id="geminiStatus" class="status"></div>
 
             <div id="geminiResult" class="result-box" hidden>
-
                 <div class="result-header">
                     <h3>خروجی Gemini</h3>
-
                     <button class="copy-btn" onclick="copyText('geminiText')">
                         کپی متن
                     </button>
                 </div>
 
                 <textarea id="geminiText" placeholder="متن اصلاح‌شده توسط Gemini..."></textarea>
-
             </div>
 
         </section>
@@ -131,11 +132,9 @@
             </div>
         </footer>
 
-
     </main>
 
     <script type="module" src="/static/script.js"></script>
 
 </body>
-
 </html>
