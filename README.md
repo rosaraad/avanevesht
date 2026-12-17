@@ -9,7 +9,7 @@ python_version: "3.10"
 startup_duration_timeout: 1h
 ---
 
-# 🎙️ Persian Speech-to-Text
+# 🎙️ Avanevesht
 
 An AI-powered Persian speech recognition application exploring the impact of **LLM-based post-processing** on transcription quality.
 
