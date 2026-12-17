@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 
 :root {
@@ -48,8 +49,8 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 30px;
     direction: rtl;
+    gap: 28px;
     margin-bottom: 42px;
     padding: 10px 0;
 }
@@ -58,14 +59,14 @@ body {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 5px;
+    gap: 4px;
     flex-shrink: 0;
 }
 
 .header-brand h1 {
+    margin: 0;
     font-size: 36px;
     font-weight: 800;
-    margin: 0;
     letter-spacing: -1px;
     background: linear-gradient(135deg, #a9bcff, #7d9cff 55%, #42c8e8);
     -webkit-background-clip: text;
@@ -81,20 +82,18 @@ body {
 
 .header-divider {
     width: 1px;
-    height: 65px;
-    background: linear-gradient(to bottom,
-            transparent,
-            rgba(125, 156, 255, 0.65),
-            transparent);
+    height: 55px;
+    background: rgba(125, 156, 255, 0.55);
     flex-shrink: 0;
 }
 
 .header-slogan {
+    margin: 0;
     color: var(--text);
     font-size: 17px;
     font-weight: 600;
     line-height: 2;
-    margin: 0;
+    text-align: right;
 }
 
 /* Cards */
@@ -499,6 +498,8 @@ textarea:focus {
 
 @media (max-width: 600px) {
 
+    /* Header */
+
     .header {
         flex-direction: column;
         align-items: center;
@@ -522,7 +523,7 @@ textarea:focus {
     }
 
     .header-divider {
-        width: 55px;
+        width: 45px;
         height: 1px;
     }
 
@@ -533,39 +534,26 @@ textarea:focus {
         text-align: center;
     }
 
+    /* Container */
+
     .container {
         width: 93%;
         margin: 25px auto;
     }
+
+    /* Cards */
 
     .card {
         padding: 18px;
         border-radius: 14px;
     }
 
-    .header {
-        margin-bottom: 25px;
-    }
-
-    .header h1 {
-        font-size: 23px;
-    }
-
-    .header p,
-    .section-description {
-        font-size: 13px;
-        line-height: 2.1;
-    }
-
-    .tag {
-        font-size: 11px;
-        padding: 7px 14px;
-    }
-
     .card h2 {
         font-size: 16px;
         margin-bottom: 18px;
     }
+
+    /* Upload */
 
     .upload-box {
         padding: 25px 12px;
@@ -584,6 +572,8 @@ textarea:focus {
         font-size: 12px;
     }
 
+    /* Buttons */
+
     button {
         font-size: 13px;
         padding: 12px 15px;
@@ -593,6 +583,8 @@ textarea:focus {
     .secondary-btn {
         font-size: 14px;
     }
+
+    /* Gemini API Key */
 
     .api-key-box {
         padding: 16px 12px;
@@ -617,9 +609,13 @@ textarea:focus {
         line-height: 2;
     }
 
+    /* Status */
+
     .status {
         font-size: 13px;
     }
+
+    /* Results */
 
     .result-box {
         padding: 14px;
@@ -641,6 +637,8 @@ textarea:focus {
         padding: 13px;
     }
 
+    /* Microphone Recording */
+
     .record-section {
         padding: 25px 12px;
     }
@@ -657,6 +655,8 @@ textarea:focus {
     .stop-record-btn {
         width: 100%;
     }
+
+    /* Footer */
 
     .footer {
         margin-top: 25px;
