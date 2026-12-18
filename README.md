@@ -24,7 +24,15 @@ In the second approach, Gemini receives only the Whisper-generated text, not the
 
 [Try Persian Speech-to-Text](https://rosaarad-persian-speech-to-text.hf.space/)
 
-## ✨ Key Features
+## 📸 Preview
+
+![Avanevesht Preview](./assets/desktop-preview.png)
+
+## 🎥 Demo
+
+![Avanevesht Demo](./assets/demo.gif)
+
+## ✨ Features
 
 - Persian audio transcription using OpenAI Whisper Medium.
 - Contextual transcript correction using Google Gemini.
