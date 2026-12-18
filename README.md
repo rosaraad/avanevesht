@@ -55,6 +55,9 @@ In the second approach, Gemini receives only the Whisper-generated text, not the
 persian-speech-to-text/
 ├── app.py
 ├── index.html
+├── assets/
+│   └── demo.gif
+│   └── desktop-preview.png
 ├── static/
 │   ├── script.js
 │   └── style.css
